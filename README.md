@@ -1,15 +1,15 @@
 # Momentum Planner
 
-Hi, I'm Casey, and I made Momentum Planner because my day only works if everything is in one place.
+Momentum Planner is a personal productivity application I developed to consolidate task management and scheduling into a single, structured workflow. As a student balancing coursework, extracurricular commitments, and project work, I needed a reliable way to see what required attention each day and what was approaching in the days ahead.
 
-Momentum Planner is my personal planning app. It pulls my tasks and my calendar together so I can see what is due today, what I already finished, and what is coming up next without bouncing between apps. The dashboard is the part I actually look at: completed today, due today, and upcoming events, all on one screen.
+The application brings tasks and calendar events together in one interface. Its dashboard summarizes work completed today, tasks due today, and upcoming events, providing a clear basis for planning and prioritization.
 
-What it does:
+## Features
 
-- **Tasks** - add tasks, check them off, and keep track of what still needs to get done.
-- **Calendar** - schedule events and see what my week actually looks like.
-- **Dashboard** - a quick snapshot of today, so I know where I stand before the day gets away from me.
+- **Task management:** Create, organize, and complete tasks while maintaining visibility into outstanding work.
+- **Calendar:** Schedule events and review commitments across the week.
+- **Daily dashboard:** Review completed items, current priorities, and upcoming events at a glance.
 
-I batch my work early and I like knowing exactly what is left, so this app is built around that. Nothing fancy, just my whole day in one spot so nothing slips.
+I designed Momentum Planner around disciplined planning: identify priorities early, track progress throughout the day, and reduce the risk of overlooked deadlines.
 
-I originally built this on Base44 and copied the code here to GitHub so I have my own copy of it. The app still uses Base44 for its data and logins for now.
+The project was originally developed on Base44. Its source code is now maintained in this repository.
