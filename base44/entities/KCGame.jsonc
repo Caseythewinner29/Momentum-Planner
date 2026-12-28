@@ -1,0 +1,25 @@
+{
+  "name": "KCGame",
+  "type": "object",
+  "properties": {
+    "money": {
+      "type": "number",
+      "default": 0,
+      "description": "Current cash balance"
+    },
+    "inventory": {
+      "type": "object",
+      "default": {},
+      "description": "Map of business IDs to quantities owned"
+    },
+    "lifetime_earnings": {
+      "type": "number",
+      "default": 0
+    },
+    "last_saved": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": []
+}
