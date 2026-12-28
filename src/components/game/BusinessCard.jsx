@@ -25,7 +25,7 @@ export default function BusinessCard({
       animate={{ opacity: 1, scale: 1 }}
       className={cn(
         "relative overflow-hidden rounded-xl border p-4 transition-all duration-200",
-        locked ? "bg-slate-50 border-slate-100 opacity-75" : "bg-white border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-200"
+        locked ? "bg-slate-50 border-slate-100 opacity-75" : "bg-white border-slate-200 shadow-sm hover:shadow-md hover:border-[#B9C4B6]"
       )}
     >
       {locked && (
@@ -57,7 +57,7 @@ export default function BusinessCard({
       <div className="space-y-3">
         <div className="flex justify-between items-center text-sm">
           <span className="text-slate-500">Next Cost</span>
-          <span className={cn("font-bold", canAfford ? "text-green-600" : "text-red-500")}>
+          <span className={cn("font-bold", canAfford ? "text-[#556B4F]" : "text-red-500")}>
             ${cost.toLocaleString()}
           </span>
         </div>
@@ -65,7 +65,7 @@ export default function BusinessCard({
         <Button 
           className={cn(
             "w-full gap-2 font-bold transition-all active:scale-95",
-            canAfford ? "bg-indigo-600 hover:bg-indigo-700" : "opacity-50"
+            canAfford ? "bg-[#5F7161] hover:bg-[#4F6355]" : "opacity-50"
           )}
           disabled={!canAfford || locked}
           onClick={() => onBuy(id)}

@@ -130,7 +130,7 @@ export default function CreateEventModal({ open, onOpenChange, onSubmit, initial
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white">
+            <Button type="submit" className="bg-[#5F7161] hover:bg-[#4F6355] text-white">
               {initialData ? 'Update Event' : 'Create Event'}
             </Button>
           </DialogFooter>

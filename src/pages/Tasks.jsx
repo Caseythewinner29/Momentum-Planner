@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { localClient } from '@/api/localClient';
 import { Plus, Search, Filter } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,11 +20,11 @@ export default function Tasks() {
 
   const { data: tasks, isLoading } = useQuery({
     queryKey: ['tasks'],
-    queryFn: () => base44.entities.Task.list({ sort: { due_date: 1 } }),
+    queryFn: () => localClient.entities.Task.list({ sort: { due_date: 1 } }),
   });
 
   const createTaskMutation = useMutation({
-    mutationFn: (data) => base44.entities.Task.create(data),
+    mutationFn: (data) => localClient.entities.Task.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
       setIsModalOpen(false);
@@ -32,7 +32,7 @@ export default function Tasks() {
   });
 
   const updateTaskMutation = useMutation({
-    mutationFn: ({ id, ...data }) => base44.entities.Task.update(id, data),
+    mutationFn: ({ id, ...data }) => localClient.entities.Task.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
       setIsModalOpen(false);
@@ -76,7 +76,7 @@ export default function Tasks() {
           <h1 className="text-3xl font-bold text-slate-900">Tasks</h1>
           <p className="text-slate-500 mt-1">Manage and organize your to-do list</p>
         </div>
-        <Button onClick={() => setIsModalOpen(true)} className="bg-indigo-600 hover:bg-indigo-700">
+        <Button onClick={() => setIsModalOpen(true)} className="bg-[#5F7161] hover:bg-[#4F6355]">
           <Plus className="w-4 h-4 mr-2" /> New Task
         </Button>
       </div>
@@ -110,9 +110,9 @@ export default function Tasks() {
 
       <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="bg-slate-100 p-1 rounded-xl">
-          <TabsTrigger value="all" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">All Tasks</TabsTrigger>
-          <TabsTrigger value="pending" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">Pending</TabsTrigger>
-          <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">Completed</TabsTrigger>
+          <TabsTrigger value="all" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-[#5F7161] data-[state=active]:shadow-sm">All Tasks</TabsTrigger>
+          <TabsTrigger value="pending" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-[#5F7161] data-[state=active]:shadow-sm">Pending</TabsTrigger>
+          <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-[#5F7161] data-[state=active]:shadow-sm">Completed</TabsTrigger>
         </TabsList>
       </Tabs>
 

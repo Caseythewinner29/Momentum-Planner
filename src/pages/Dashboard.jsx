@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { localClient } from '@/api/localClient';
 import { format, isToday, isPast, isFuture, startOfDay, endOfDay } from 'date-fns';
 import { Plus, CheckCircle2, ListTodo, Calendar as CalendarIcon, Loader2 } from 'lucide-react';
 import { Button } from "@/components/ui/button";
@@ -22,17 +22,17 @@ export default function Dashboard() {
   // Queries
   const { data: tasks, isLoading: tasksLoading } = useQuery({
     queryKey: ['tasks'],
-    queryFn: () => base44.entities.Task.list({ sort: { due_date: 1 } }),
+    queryFn: () => localClient.entities.Task.list({ sort: { due_date: 1 } }),
   });
 
   const { data: events, isLoading: eventsLoading } = useQuery({
     queryKey: ['events'],
-    queryFn: () => base44.entities.Event.list({ sort: { start_time: 1 } }),
+    queryFn: () => localClient.entities.Event.list({ sort: { start_time: 1 } }),
   });
 
   // Mutations
   const createTaskMutation = useMutation({
-    mutationFn: (data) => base44.entities.Task.create(data),
+    mutationFn: (data) => localClient.entities.Task.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
       setIsTaskModalOpen(false);
@@ -40,7 +40,7 @@ export default function Dashboard() {
   });
 
   const updateTaskMutation = useMutation({
-    mutationFn: (data) => base44.entities.Task.update(data.id, data),
+    mutationFn: (data) => localClient.entities.Task.update(data.id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
       setIsTaskModalOpen(false);
@@ -49,7 +49,7 @@ export default function Dashboard() {
   });
 
   const createEventMutation = useMutation({
-    mutationFn: (data) => base44.entities.Event.create(data),
+    mutationFn: (data) => localClient.entities.Event.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['events'] });
       setIsEventModalOpen(false);
@@ -57,7 +57,7 @@ export default function Dashboard() {
   });
 
   const updateEventMutation = useMutation({
-    mutationFn: (data) => base44.entities.Event.update(data.id, data),
+    mutationFn: (data) => localClient.entities.Event.update(data.id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['events'] });
       setIsEventModalOpen(false);
@@ -105,7 +105,7 @@ export default function Dashboard() {
   if (tasksLoading || eventsLoading) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#5F7161]" />
       </div>
     );
   }
@@ -123,7 +123,7 @@ export default function Dashboard() {
       <header className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{getTimeGreeting()}</h1>
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">{getTimeGreeting()}, Casey</h1>
             <p className="text-slate-500 mt-2 text-lg">
               You have {todayTasks.length} tasks due today and {upcomingEvents.length} upcoming events.
             </p>
@@ -132,14 +132,14 @@ export default function Dashboard() {
             <Button onClick={() => setIsEventModalOpen(true)} variant="outline" className="gap-2">
               <Plus className="w-4 h-4" /> Add Event
             </Button>
-            <Button onClick={() => setIsTaskModalOpen(true)} className="bg-indigo-600 hover:bg-indigo-700 gap-2">
+            <Button onClick={() => setIsTaskModalOpen(true)} className="bg-[#5F7161] hover:bg-[#4F6355] gap-2">
               <Plus className="w-4 h-4" /> Add Task
             </Button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl p-6 text-white shadow-lg shadow-indigo-200">
+          <div className="bg-[#5F7161] rounded-2xl p-6 text-white shadow-lg shadow-stone-200">
             <div className="flex items-center gap-3 mb-2 opacity-80">
               <CheckCircle2 className="w-5 h-5" />
               <span className="font-medium">Completed Today</span>
@@ -148,7 +148,7 @@ export default function Dashboard() {
           </div>
           
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-             <div className="flex items-center gap-3 mb-2 text-orange-600">
+             <div className="flex items-center gap-3 mb-2 text-[#B07D4F]">
               <ListTodo className="w-5 h-5" />
               <span className="font-medium">Due Today</span>
             </div>
@@ -156,7 +156,7 @@ export default function Dashboard() {
           </div>
 
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-             <div className="flex items-center gap-3 mb-2 text-blue-600">
+             <div className="flex items-center gap-3 mb-2 text-[#5F7161]">
               <CalendarIcon className="w-5 h-5" />
               <span className="font-medium">Upcoming Events</span>
             </div>
@@ -231,7 +231,7 @@ export default function Dashboard() {
             
             <Button 
               variant="ghost" 
-              className="w-full text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50"
+              className="w-full text-[#5F7161] hover:text-[#4F6355] hover:bg-[#EEF1EC]"
               onClick={() => window.location.href = createPageUrl('Calendar')}
             >
               View Full Calendar

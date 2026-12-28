@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { localClient } from '@/api/localClient';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Briefcase, 
@@ -22,14 +22,14 @@ import { cn } from '../components/helpers';
 
 // Game Configuration
 const BUSINESSES = [
-  { id: 'lemonade', name: 'Lemonade Stand', baseCost: 10, revenue: 1, icon: Coffee, color: 'bg-yellow-500' },
-  { id: 'newspaper', name: 'Newspaper Route', baseCost: 100, revenue: 8, icon: Briefcase, color: 'bg-blue-500' },
-  { id: 'carwash', name: 'Car Wash', baseCost: 500, revenue: 32, icon: Car, color: 'bg-cyan-500' },
-  { id: 'pizza', name: 'Pizza Shop', baseCost: 2000, revenue: 100, icon: Utensils, color: 'bg-orange-500' },
-  { id: 'boutique', name: 'Fashion Boutique', baseCost: 10000, revenue: 400, icon: ShoppingBag, color: 'bg-pink-500' },
-  { id: 'tech', name: 'Tech Startup', baseCost: 50000, revenue: 1500, icon: Zap, color: 'bg-violet-500' },
-  { id: 'realestate', name: 'Real Estate Firm', baseCost: 200000, revenue: 5000, icon: Building2, color: 'bg-emerald-500' },
-  { id: 'airline', name: 'KC Airlines', baseCost: 1000000, revenue: 20000, icon: Plane, color: 'bg-indigo-600' },
+  { id: 'lemonade', name: 'Lemonade Stand', baseCost: 10, revenue: 1, icon: Coffee, color: 'bg-[#C2A15C]' },
+  { id: 'newspaper', name: 'Newspaper Route', baseCost: 100, revenue: 8, icon: Briefcase, color: 'bg-slate-500' },
+  { id: 'carwash', name: 'Car Wash', baseCost: 500, revenue: 32, icon: Car, color: 'bg-[#6B7F7A]' },
+  { id: 'pizza', name: 'Pizza Shop', baseCost: 2000, revenue: 100, icon: Utensils, color: 'bg-[#B07D4F]' },
+  { id: 'boutique', name: 'Fashion Boutique', baseCost: 10000, revenue: 400, icon: ShoppingBag, color: 'bg-[#9A5B4F]' },
+  { id: 'tech', name: 'Tech Startup', baseCost: 50000, revenue: 1500, icon: Zap, color: 'bg-[#5F7161]' },
+  { id: 'realestate', name: 'Real Estate Firm', baseCost: 200000, revenue: 5000, icon: Building2, color: 'bg-[#6E7F5C]' },
+  { id: 'airline', name: 'KC Airlines', baseCost: 1000000, revenue: 20000, icon: Plane, color: 'bg-[#5B6B73]' },
 ];
 
 export default function KCBusiness() {
@@ -44,7 +44,7 @@ export default function KCBusiness() {
   const { data: savedGame, isLoading } = useQuery({
     queryKey: ['kcgame'],
     queryFn: async () => {
-      const result = await base44.entities.KCGame.list({ limit: 1 });
+      const result = await localClient.entities.KCGame.list({ limit: 1 });
       return result[0] || null;
     }
   });
@@ -61,7 +61,7 @@ export default function KCBusiness() {
       // Create new game if none exists
       const newGame = { money: 0, inventory: {}, lifetime_earnings: 0 };
       setGameState(newGame);
-      base44.entities.KCGame.create(newGame).then(() => {
+      localClient.entities.KCGame.create(newGame).then(() => {
         queryClient.invalidateQueries(['kcgame']);
       });
     }
@@ -71,14 +71,14 @@ export default function KCBusiness() {
   const saveGameMutation = useMutation({
     mutationFn: async (newState) => {
       if (savedGame) {
-        return base44.entities.KCGame.update(savedGame.id, {
+        return localClient.entities.KCGame.update(savedGame.id, {
           money: newState.money,
           inventory: newState.inventory,
           lifetime_earnings: newState.lifetime_earnings,
           last_saved: new Date().toISOString()
         });
       } else {
-        return base44.entities.KCGame.create(newState);
+        return localClient.entities.KCGame.create(newState);
       }
     },
     onSuccess: () => {
@@ -170,7 +170,7 @@ export default function KCBusiness() {
   if (isLoading || !gameState) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="animate-spin text-indigo-600">
+        <div className="animate-spin text-[#5F7161]">
           <Briefcase className="w-8 h-8" />
         </div>
       </div>
@@ -182,11 +182,11 @@ export default function KCBusiness() {
   return (
     <div className="space-y-8 pb-20">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-[#F8F9FA]/95 backdrop-blur-sm pb-4 pt-2 border-b border-slate-200/50">
+      <div className="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-sm pb-4 pt-2 border-b border-slate-200/50">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
-              <Briefcase className="w-8 h-8 text-indigo-600" />
+              <Briefcase className="w-8 h-8 text-[#5F7161]" />
               KC Business
             </h1>
             <p className="text-slate-500">Build your empire from a lemonade stand to an airline.</p>
@@ -196,10 +196,10 @@ export default function KCBusiness() {
             <div className="text-right">
               <div className="text-sm text-slate-500 font-medium uppercase tracking-wider">Net Worth</div>
               <div className="text-3xl font-black font-mono text-slate-900 flex items-center justify-end gap-1">
-                <DollarSign className="w-6 h-6 text-green-600" />
+                <DollarSign className="w-6 h-6 text-[#556B4F]" />
                 {Math.floor(gameState.money).toLocaleString()}
               </div>
-              <div className="text-xs font-mono text-green-600 flex items-center justify-end gap-1">
+              <div className="text-xs font-mono text-[#556B4F] flex items-center justify-end gap-1">
                 <TrendingUp className="w-3 h-3" />
                 ${revenuePerSec.toLocaleString()}/sec
               </div>
@@ -210,7 +210,7 @@ export default function KCBusiness() {
               variant={unsavedChanges ? "default" : "outline"}
               onClick={() => saveGameMutation.mutate(gameState)}
               disabled={!unsavedChanges || saveGameMutation.isPending}
-              className={cn("shrink-0 transition-all", unsavedChanges && "animate-pulse bg-green-600 hover:bg-green-700")}
+              className={cn("shrink-0 transition-all", unsavedChanges && "animate-pulse bg-[#5F7161] hover:bg-[#4F6355]")}
             >
               <Save className="w-4 h-4" />
             </Button>
@@ -221,8 +221,7 @@ export default function KCBusiness() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Main Clicker Area */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-3xl p-8 text-white shadow-xl shadow-indigo-200 relative overflow-hidden">
-            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80')] opacity-10 bg-cover bg-center mix-blend-overlay" />
+          <div className="bg-[#5F7161] rounded-3xl p-8 text-white shadow-xl shadow-stone-200 relative overflow-hidden">
             
             <div className="relative z-10 flex flex-col items-center text-center space-y-6">
               <div className="space-y-2">
@@ -247,7 +246,7 @@ export default function KCBusiness() {
                       initial={{ opacity: 1, y: 0, scale: 0.5 }}
                       animate={{ opacity: 0, y: -100, scale: 1.5 }}
                       exit={{ opacity: 0 }}
-                      className="absolute pointer-events-none text-2xl font-bold text-green-300 font-mono"
+                      className="absolute pointer-events-none text-2xl font-bold text-[#D5DDD2] font-mono"
                       style={{ left: click.x, top: click.y }}
                     >
                       +$1
@@ -286,7 +285,7 @@ export default function KCBusiness() {
         <div className="lg:col-span-2">
           <div className="flex items-center gap-2 mb-6">
             <h2 className="text-xl font-bold text-slate-900">Marketplace</h2>
-            <Badge variant="secondary" className="bg-indigo-100 text-indigo-700">
+            <Badge variant="secondary" className="bg-[#E6EBE4] text-[#4F6355]">
               {BUSINESSES.length} Ventures
             </Badge>
           </div>

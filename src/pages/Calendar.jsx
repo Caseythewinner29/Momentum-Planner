@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { localClient } from '@/api/localClient';
 import { 
   format, 
   startOfMonth, 
@@ -29,11 +29,11 @@ export default function Calendar() {
 
   const { data: events, isLoading } = useQuery({
     queryKey: ['events'],
-    queryFn: () => base44.entities.Event.list({ limit: 100 }), // Fetch enough events
+    queryFn: () => localClient.entities.Event.list({ limit: 100 }), // Fetch enough events
   });
 
   const createEventMutation = useMutation({
-    mutationFn: (data) => base44.entities.Event.create(data),
+    mutationFn: (data) => localClient.entities.Event.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['events'] });
       setIsModalOpen(false);
@@ -41,7 +41,7 @@ export default function Calendar() {
   });
 
   const updateEventMutation = useMutation({
-    mutationFn: (data) => base44.entities.Event.update(data.id, data),
+    mutationFn: (data) => localClient.entities.Event.update(data.id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['events'] });
       setIsModalOpen(false);
@@ -78,11 +78,11 @@ export default function Calendar() {
   // Quick helper for event colors
   const getEventColor = (category) => {
     switch(category) {
-      case 'work': return 'bg-blue-500';
-      case 'personal': return 'bg-purple-500';
-      case 'health': return 'bg-green-500';
-      case 'finance': return 'bg-amber-500';
-      case 'social': return 'bg-pink-500';
+      case 'work': return 'bg-slate-500';
+      case 'personal': return 'bg-[#5F7161]';
+      case 'health': return 'bg-[#7A8B6F]';
+      case 'finance': return 'bg-[#B08A5A]';
+      case 'social': return 'bg-[#A15C4D]';
       default: return 'bg-slate-500';
     }
   };
@@ -106,7 +106,7 @@ export default function Calendar() {
               </Button>
             </div>
           </div>
-          <Button onClick={() => setIsModalOpen(true)} className="bg-indigo-600 hover:bg-indigo-700">
+          <Button onClick={() => setIsModalOpen(true)} className="bg-[#5F7161] hover:bg-[#4F6355]">
             <Plus className="w-4 h-4 mr-2" /> New Event
           </Button>
         </div>
@@ -135,14 +135,14 @@ export default function Calendar() {
                 className={cn(
                   "border-r border-b border-slate-100 p-2 transition-colors cursor-pointer relative min-h-[80px]",
                   !isCurrentMonth && "bg-slate-50/30 text-slate-400",
-                  isSelected && "bg-indigo-50/30",
+                  isSelected && "bg-[#EEF1EC]/60",
                   "hover:bg-slate-50"
                 )}
               >
                 <div className="flex justify-between items-start mb-1">
                   <span className={cn(
                     "text-sm font-medium w-7 h-7 flex items-center justify-center rounded-full",
-                    isTodayDate ? "bg-indigo-600 text-white" : isSelected ? "text-indigo-600" : "text-slate-700"
+                    isTodayDate ? "bg-[#5F7161] text-white" : isSelected ? "text-[#5F7161]" : "text-slate-700"
                   )}>
                     {format(day, 'd')}
                   </span>
@@ -185,7 +185,7 @@ export default function Calendar() {
               <div 
                 key={event.id} 
                 onClick={() => { setEditingEvent(event); setIsModalOpen(true); }}
-                className="group p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all cursor-pointer bg-white"
+                className="group p-4 rounded-xl border border-slate-200 hover:border-[#B9C4B6] hover:shadow-md transition-all cursor-pointer bg-white"
               >
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-semibold text-slate-900 line-clamp-1">{event.title}</h4>
@@ -217,7 +217,7 @@ export default function Calendar() {
                   setEditingEvent({ start_time: selectedDate.toISOString() });
                   setIsModalOpen(true);
                 }}
-                className="text-indigo-600 mt-2"
+                className="text-[#5F7161] mt-2"
               >
                 Add Event
               </Button>

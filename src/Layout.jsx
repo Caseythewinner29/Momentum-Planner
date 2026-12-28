@@ -30,16 +30,16 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-slate-800 font-sans selection:bg-indigo-100">
+    <div className="min-h-screen bg-[#FAF9F6] text-stone-800 font-sans selection:bg-[#E6EBE4] flex flex-col">
       {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-white hidden md:flex flex-col border-r border-slate-100 shadow-[2px_0_24px_-12px_rgba(0,0,0,0.05)]">
         <div className="p-8 pb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 bg-[#E6EBE4] rounded-lg flex items-center justify-center text-lg shrink-0" aria-hidden="true">
+              📈
             </div>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              Orbit
+            <h1 className="text-lg font-bold text-stone-900 leading-tight">
+              Momentum Planner
             </h1>
           </div>
         </div>
@@ -51,21 +51,21 @@ export default function Layout({ children }) {
               to={createPageUrl(item.path)}
               className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 group relative overflow-hidden ${
                 isActive(item.path)
-                  ? 'text-indigo-600 bg-indigo-50'
+                  ? 'text-[#5F7161] bg-[#EEF1EC]'
                   : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
               }`}
             >
               {isActive(item.path) && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute left-0 w-1 h-6 bg-indigo-600 rounded-r-full"
+                  className="absolute left-0 w-1 h-6 bg-[#5F7161] rounded-r-full"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 />
               )}
               <item.icon className={`w-5 h-5 transition-colors ${
-                isActive(item.path) ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'
+                isActive(item.path) ? 'text-[#5F7161]' : 'text-slate-400 group-hover:text-slate-600'
               }`} />
               {item.name}
             </Link>
@@ -83,10 +83,10 @@ export default function Layout({ children }) {
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-100 sticky top-0 z-40">
         <div className="flex items-center gap-2">
-           <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-white" />
+           <div className="w-8 h-8 bg-[#E6EBE4] rounded-lg flex items-center justify-center shrink-0" aria-hidden="true">
+              📈
             </div>
-            <span className="font-bold text-lg">Orbit</span>
+            <span className="font-bold text-lg text-stone-900">Momentum Planner</span>
         </div>
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -113,12 +113,12 @@ export default function Layout({ children }) {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl ${
                     isActive(item.path)
-                      ? 'text-indigo-600 bg-indigo-50'
+                      ? 'text-[#5F7161] bg-[#EEF1EC]'
                       : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
                   }`}
                 >
                   <item.icon className={`w-5 h-5 ${
-                    isActive(item.path) ? 'text-indigo-600' : 'text-slate-400'
+                    isActive(item.path) ? 'text-[#5F7161]' : 'text-slate-400'
                   }`} />
                   {item.name}
                 </Link>
@@ -129,7 +129,7 @@ export default function Layout({ children }) {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="md:pl-64 min-h-screen">
+      <main className="md:pl-64 flex-1 w-full">
         <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -140,6 +140,12 @@ export default function Layout({ children }) {
           </motion.div>
         </div>
       </main>
+
+      <footer className="md:pl-64 px-4 pb-8 pt-4 text-center">
+        <p className="text-xs text-stone-400">
+          © {new Date().getFullYear()} Casey Goldstein. All rights reserved.
+        </p>
+      </footer>
     </div>
   );
 }
