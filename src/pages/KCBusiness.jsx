@@ -182,7 +182,7 @@ export default function KCBusiness() {
   return (
     <div className="space-y-8 pb-20">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-[#F8F9FA]/95 backdrop-blur-sm pb-4 pt-2 border-b border-slate-200/50">
+      <div className="sticky top-0 z-30 bg-[#F6F8FC]/95 backdrop-blur-sm pb-4 pt-2 border-b border-[#D7E2F0]/50">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-2">
@@ -258,7 +258,7 @@ export default function KCBusiness() {
           </div>
 
           {/* Statistics Card */}
-          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div className="bg-white rounded-xl border border-[#D7E2F0] p-6 shadow-sm">
             <h3 className="font-bold text-slate-900 mb-4">Empire Stats</h3>
             <div className="space-y-4 text-sm">
               <div className="flex justify-between">

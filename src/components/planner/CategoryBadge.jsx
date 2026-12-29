@@ -7,7 +7,7 @@ const categoryStyles = {
   health: "bg-green-100 text-green-700 border-green-200 hover:bg-green-200",
   finance: "bg-amber-100 text-amber-700 border-amber-200 hover:bg-amber-200",
   social: "bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200",
-  default: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
+  default: "bg-[#E4ECF7] text-slate-700 border-[#D7E2F0] hover:bg-slate-200"
 };
 
 export default function CategoryBadge({ category }) {

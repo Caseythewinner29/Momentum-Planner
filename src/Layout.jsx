@@ -30,9 +30,9 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-slate-800 font-sans selection:bg-indigo-100 flex flex-col">
+    <div className="min-h-screen bg-[#F6F8FC] text-slate-800 font-sans selection:bg-indigo-100 flex flex-col">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-white hidden md:flex flex-col border-r border-slate-100 shadow-[2px_0_24px_-12px_rgba(0,0,0,0.05)]">
+      <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-white hidden md:flex flex-col border-r border-[#D7E2F0] shadow-[2px_0_24px_-12px_rgba(0,0,0,0.05)]">
         <div className="p-8 pb-4">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center text-lg shrink-0" aria-hidden="true">
@@ -52,7 +52,7 @@ export default function Layout({ children }) {
               className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 group relative overflow-hidden ${
                 isActive(item.path)
                   ? 'text-indigo-600 bg-indigo-50'
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                  : 'text-slate-500 hover:text-slate-900 hover:bg-[#EDF2F9]'
               }`}
             >
               {isActive(item.path) && (
@@ -73,7 +73,7 @@ export default function Layout({ children }) {
         </nav>
 
         <div className="p-4 border-t border-slate-50">
-          <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div className="px-4 py-3 rounded-xl bg-[#EDF2F9] border border-[#D7E2F0]">
             <p className="text-xs font-medium text-slate-500 mb-1">Pro Tip</p>
             <p className="text-xs text-slate-400">Organize your day, achieve your dreams.</p>
           </div>
@@ -81,7 +81,7 @@ export default function Layout({ children }) {
       </aside>
 
       {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-100 sticky top-0 z-40">
+      <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-[#D7E2F0] sticky top-0 z-40">
         <div className="flex items-center gap-2">
            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shrink-0" aria-hidden="true">
               📈
@@ -90,7 +90,7 @@ export default function Layout({ children }) {
         </div>
         <button 
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="p-2 text-slate-500 hover:bg-slate-50 rounded-lg"
+          className="p-2 text-slate-500 hover:bg-[#EDF2F9] rounded-lg"
         >
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -103,7 +103,7 @@ export default function Layout({ children }) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed inset-x-0 top-[73px] z-30 bg-white border-b border-slate-100 shadow-xl md:hidden p-4"
+            className="fixed inset-x-0 top-[73px] z-30 bg-white border-b border-[#D7E2F0] shadow-xl md:hidden p-4"
           >
             <nav className="space-y-1">
               {navItems.map((item) => (
@@ -114,7 +114,7 @@ export default function Layout({ children }) {
                   className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl ${
                     isActive(item.path)
                       ? 'text-indigo-600 bg-indigo-50'
-                      : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                      : 'text-slate-500 hover:text-slate-900 hover:bg-[#EDF2F9]'
                   }`}
                 >
                   <item.icon className={`w-5 h-5 ${

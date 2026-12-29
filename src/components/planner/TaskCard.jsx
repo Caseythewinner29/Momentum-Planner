@@ -17,7 +17,7 @@ export default function TaskCard({ task, onToggleComplete, onClick }) {
       whileHover={{ y: -2 }}
       className={cn(
         "group relative bg-white p-4 rounded-xl border transition-all duration-200 cursor-pointer",
-        task.is_completed ? "bg-slate-50 border-slate-100" : "hover:shadow-md border-slate-200 hover:border-indigo-200",
+        task.is_completed ? "bg-[#EDF2F9] border-[#D7E2F0]" : "hover:shadow-md border-[#D7E2F0] hover:border-indigo-200",
         isOverdue && !task.is_completed && "border-red-200 bg-red-50/30"
       )}
       onClick={() => onClick(task)}

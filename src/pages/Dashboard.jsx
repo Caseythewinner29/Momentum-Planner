@@ -147,7 +147,7 @@ export default function Dashboard() {
             <p className="text-4xl font-bold">{completedTodayCount}</p>
           </div>
           
-          <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 border border-[#D7E2F0] shadow-sm">
              <div className="flex items-center gap-3 mb-2 text-orange-600">
               <ListTodo className="w-5 h-5" />
               <span className="font-medium">Due Today</span>
@@ -155,7 +155,7 @@ export default function Dashboard() {
             <p className="text-4xl font-bold text-slate-900">{todayTasks.length}</p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 border border-[#D7E2F0] shadow-sm">
              <div className="flex items-center gap-3 mb-2 text-blue-600">
               <CalendarIcon className="w-5 h-5" />
               <span className="font-medium">Upcoming Events</span>
@@ -171,7 +171,7 @@ export default function Dashboard() {
           <div>
             <h2 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
               Today's Tasks
-              <span className="text-sm font-normal text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">{todayTasks.length}</span>
+              <span className="text-sm font-normal text-slate-400 bg-[#E4ECF7] px-2 py-0.5 rounded-full">{todayTasks.length}</span>
             </h2>
             <div className="space-y-3">
               {todayTasks.length > 0 ? (
@@ -184,7 +184,7 @@ export default function Dashboard() {
                   />
                 ))
               ) : (
-                <div className="text-center py-12 bg-white rounded-xl border border-dashed border-slate-200">
+                <div className="text-center py-12 bg-white rounded-xl border border-dashed border-[#D7E2F0]">
                   <p className="text-slate-500">No tasks due today. Enjoy your day!</p>
                 </div>
               )}
@@ -224,7 +224,7 @@ export default function Dashboard() {
                 />
               ))
             ) : (
-              <div className="text-center py-8 bg-slate-50 rounded-xl">
+              <div className="text-center py-8 bg-[#EDF2F9] rounded-xl">
                 <p className="text-slate-400 text-sm">No upcoming events</p>
               </div>
             )}

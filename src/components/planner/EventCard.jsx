@@ -12,7 +12,7 @@ export default function EventCard({ event, onClick }) {
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ scale: 1.01 }}
       onClick={() => onClick(event)}
-      className="bg-white p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-200 cursor-pointer group"
+      className="bg-white p-4 rounded-xl border border-[#D7E2F0] hover:border-indigo-300 hover:shadow-md transition-all duration-200 cursor-pointer group"
     >
       <div className="flex gap-4">
         <div className="flex flex-col items-center justify-center min-w-[3.5rem] px-2 py-3 bg-indigo-50 rounded-lg text-indigo-700">

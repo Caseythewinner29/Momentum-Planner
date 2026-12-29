@@ -81,12 +81,12 @@ export default function Tasks() {
         </Button>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-4 items-center bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col md:flex-row gap-4 items-center bg-white p-4 rounded-xl border border-[#D7E2F0] shadow-sm">
         <div className="relative flex-1 w-full">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
           <Input 
             placeholder="Search tasks..." 
-            className="pl-9 bg-slate-50 border-slate-200"
+            className="pl-9 bg-[#EDF2F9] border-[#D7E2F0]"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -109,7 +109,7 @@ export default function Tasks() {
       </div>
 
       <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="bg-slate-100 p-1 rounded-xl">
+        <TabsList className="bg-[#E4ECF7] p-1 rounded-xl">
           <TabsTrigger value="all" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">All Tasks</TabsTrigger>
           <TabsTrigger value="pending" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">Pending</TabsTrigger>
           <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">Completed</TabsTrigger>
@@ -133,7 +133,7 @@ export default function Tasks() {
               animate={{ opacity: 1 }}
               className="col-span-full py-12 text-center"
             >
-              <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-[#EDF2F9] rounded-full flex items-center justify-center mx-auto mb-4">
                 <Search className="w-8 h-8 text-slate-300" />
               </div>
               <h3 className="text-lg font-medium text-slate-900">No tasks found</h3>

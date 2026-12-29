@@ -90,9 +90,9 @@ export default function Calendar() {
   return (
     <div className="flex flex-col lg:flex-row h-[calc(100vh-8rem)] gap-6">
       {/* Calendar View */}
-      <div className="flex-1 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+      <div className="flex-1 bg-white rounded-2xl shadow-sm border border-[#D7E2F0] overflow-hidden flex flex-col">
         {/* Calendar Header */}
-        <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-6 border-b border-[#D7E2F0] flex items-center justify-between">
           <div className="flex items-center gap-4">
             <h2 className="text-2xl font-bold text-slate-800">
               {format(currentDate, 'MMMM yyyy')}
@@ -112,7 +112,7 @@ export default function Calendar() {
         </div>
 
         {/* Weekday Headers */}
-        <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50/50">
+        <div className="grid grid-cols-7 border-b border-[#D7E2F0] bg-[#EDF2F9]/50">
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
             <div key={day} className="py-3 text-center text-xs font-semibold text-slate-500 uppercase tracking-wider">
               {day}
@@ -133,10 +133,10 @@ export default function Calendar() {
                 key={day.toISOString()} 
                 onClick={() => setSelectedDate(day)}
                 className={cn(
-                  "border-r border-b border-slate-100 p-2 transition-colors cursor-pointer relative min-h-[80px]",
-                  !isCurrentMonth && "bg-slate-50/30 text-slate-400",
+                  "border-r border-b border-[#D7E2F0] p-2 transition-colors cursor-pointer relative min-h-[80px]",
+                  !isCurrentMonth && "bg-[#EDF2F9]/30 text-slate-400",
                   isSelected && "bg-indigo-50/30",
-                  "hover:bg-slate-50"
+                  "hover:bg-[#EDF2F9]"
                 )}
               >
                 <div className="flex justify-between items-start mb-1">
@@ -173,7 +173,7 @@ export default function Calendar() {
       </div>
 
       {/* Selected Day Sidebar */}
-      <div className="w-full lg:w-96 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 overflow-y-auto">
+      <div className="w-full lg:w-96 bg-white rounded-2xl shadow-sm border border-[#D7E2F0] p-6 overflow-y-auto">
         <h3 className="text-lg font-bold text-slate-900 mb-1">
           {isToday(selectedDate) ? 'Today' : format(selectedDate, 'EEEE')}
         </h3>
@@ -185,7 +185,7 @@ export default function Calendar() {
               <div 
                 key={event.id} 
                 onClick={() => { setEditingEvent(event); setIsModalOpen(true); }}
-                className="group p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all cursor-pointer bg-white"
+                className="group p-4 rounded-xl border border-[#D7E2F0] hover:border-indigo-300 hover:shadow-md transition-all cursor-pointer bg-white"
               >
                 <div className="flex justify-between items-start mb-2">
                   <h4 className="font-semibold text-slate-900 line-clamp-1">{event.title}</h4>
@@ -207,7 +207,7 @@ export default function Calendar() {
             ))
           ) : (
             <div className="text-center py-10">
-              <div className="w-12 h-12 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 bg-[#EDF2F9] rounded-full flex items-center justify-center mx-auto mb-3">
                 <CalendarIcon className="w-6 h-6 text-slate-300" />
               </div>
               <p className="text-slate-500">No events for this day</p>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export default function PageNotFound() {
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-slate-800 flex flex-col">
+    <div className="min-h-screen bg-[#F6F8FC] text-slate-800 flex flex-col">
       <div className="flex-1 flex items-center justify-center p-6">
         <div className="text-center space-y-4">
           <h1 className="text-3xl font-bold text-slate-900">Page not found</h1>

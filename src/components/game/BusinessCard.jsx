@@ -25,11 +25,11 @@ export default function BusinessCard({
       animate={{ opacity: 1, scale: 1 }}
       className={cn(
         "relative overflow-hidden rounded-xl border p-4 transition-all duration-200",
-        locked ? "bg-slate-50 border-slate-100 opacity-75" : "bg-white border-slate-200 shadow-sm hover:shadow-md hover:border-indigo-200"
+        locked ? "bg-[#EDF2F9] border-[#D7E2F0] opacity-75" : "bg-white border-[#D7E2F0] shadow-sm hover:shadow-md hover:border-indigo-200"
       )}
     >
       {locked && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-100/50 backdrop-blur-[1px]">
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#E4ECF7]/50 backdrop-blur-[1px]">
           <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-200 rounded-full text-xs font-medium text-slate-500">
             <Lock className="w-3 h-3" /> Locked
           </div>
@@ -49,7 +49,7 @@ export default function BusinessCard({
             </div>
           </div>
         </div>
-        <Badge variant="secondary" className="text-xl font-bold font-mono min-w-[3rem] justify-center bg-slate-100">
+        <Badge variant="secondary" className="text-xl font-bold font-mono min-w-[3rem] justify-center bg-[#E4ECF7]">
           {count}
         </Badge>
       </div>
@@ -77,7 +77,7 @@ export default function BusinessCard({
 
       {count > 0 && (
         <div className="mt-3 pt-3 border-t border-slate-50">
-           <Progress value={(count % 10) * 10} className="h-1.5 bg-slate-100" />
+           <Progress value={(count % 10) * 10} className="h-1.5 bg-[#E4ECF7]" />
            <p className="text-[10px] text-center text-slate-400 mt-1">
              {10 - (count % 10)} to next milestone
            </p>
