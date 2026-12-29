@@ -1,5 +1,7 @@
 # Momentum Planner
 
+**Live site:** [https://momentumplannerbycasey.vercel.app](https://momentumplannerbycasey.vercel.app)
+
 Momentum Planner is a personal productivity application I developed to consolidate task management and scheduling into a single, structured workflow. As a student balancing coursework, extracurricular commitments, and project work, I needed a reliable way to see what required attention each day and what was approaching in the days ahead.
 
 The application brings tasks and calendar events together in one interface. Its dashboard summarizes work completed today, tasks due today, and upcoming events, providing a clear basis for planning and prioritization.
