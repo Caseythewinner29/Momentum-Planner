@@ -17,7 +17,7 @@ export default function TaskCard({ task, onToggleComplete, onClick }) {
       whileHover={{ y: -2 }}
       className={cn(
         "group relative bg-white p-4 rounded-xl border transition-all duration-200 cursor-pointer",
-        task.is_completed ? "bg-slate-50 border-slate-100" : "hover:shadow-md border-slate-200 hover:border-[#B9C9DE]",
+        task.is_completed ? "bg-slate-50 border-slate-100" : "hover:shadow-md border-slate-200 hover:border-indigo-200",
         isOverdue && !task.is_completed && "border-red-200 bg-red-50/30"
       )}
       onClick={() => onClick(task)}
@@ -31,8 +31,8 @@ export default function TaskCard({ task, onToggleComplete, onClick }) {
           className={cn(
             "mt-1 flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all duration-200",
             task.is_completed 
-              ? "bg-[#4A6FA5] border-[#4A6FA5]" 
-              : "border-slate-300 hover:border-[#4A6FA5]"
+              ? "bg-green-500 border-green-500" 
+              : "border-slate-300 hover:border-indigo-500"
           )}
         >
           {task.is_completed && <Check className="w-3.5 h-3.5 text-white" />}

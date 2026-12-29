@@ -76,7 +76,7 @@ export default function Tasks() {
           <h1 className="text-3xl font-bold text-slate-900">Tasks</h1>
           <p className="text-slate-500 mt-1">Manage and organize your to-do list</p>
         </div>
-        <Button onClick={() => setIsModalOpen(true)} className="bg-[#4A6FA5] hover:bg-[#35507A]">
+        <Button onClick={() => setIsModalOpen(true)} className="bg-indigo-600 hover:bg-indigo-700">
           <Plus className="w-4 h-4 mr-2" /> New Task
         </Button>
       </div>
@@ -110,9 +110,9 @@ export default function Tasks() {
 
       <Tabs defaultValue="all" value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="bg-slate-100 p-1 rounded-xl">
-          <TabsTrigger value="all" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-[#4A6FA5] data-[state=active]:shadow-sm">All Tasks</TabsTrigger>
-          <TabsTrigger value="pending" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-[#4A6FA5] data-[state=active]:shadow-sm">Pending</TabsTrigger>
-          <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-[#4A6FA5] data-[state=active]:shadow-sm">Completed</TabsTrigger>
+          <TabsTrigger value="all" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">All Tasks</TabsTrigger>
+          <TabsTrigger value="pending" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">Pending</TabsTrigger>
+          <TabsTrigger value="completed" className="rounded-lg data-[state=active]:bg-white data-[state=active]:text-indigo-600 data-[state=active]:shadow-sm">Completed</TabsTrigger>
         </TabsList>
       </Tabs>
 

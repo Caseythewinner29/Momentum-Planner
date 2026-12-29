@@ -12,17 +12,17 @@ export default function EventCard({ event, onClick }) {
       animate={{ opacity: 1, scale: 1 }}
       whileHover={{ scale: 1.01 }}
       onClick={() => onClick(event)}
-      className="bg-white p-4 rounded-xl border border-slate-200 hover:border-[#B9C9DE] hover:shadow-md transition-all duration-200 cursor-pointer group"
+      className="bg-white p-4 rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-200 cursor-pointer group"
     >
       <div className="flex gap-4">
-        <div className="flex flex-col items-center justify-center min-w-[3.5rem] px-2 py-3 bg-[#EDF2F9] rounded-lg text-[#35507A]">
+        <div className="flex flex-col items-center justify-center min-w-[3.5rem] px-2 py-3 bg-indigo-50 rounded-lg text-indigo-700">
           <span className="text-xs font-semibold uppercase">{format(new Date(event.start_time), 'MMM')}</span>
           <span className="text-xl font-bold">{format(new Date(event.start_time), 'd')}</span>
         </div>
         
         <div className="flex-1">
           <div className="flex justify-between items-start">
-            <h3 className="font-semibold text-slate-900 group-hover:text-[#35507A] transition-colors">
+            <h3 className="font-semibold text-slate-900 group-hover:text-indigo-700 transition-colors">
               {event.title}
             </h3>
             <CategoryBadge category={event.category} />

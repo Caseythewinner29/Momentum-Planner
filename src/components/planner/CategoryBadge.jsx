@@ -2,11 +2,11 @@ import React from 'react';
 import { Badge } from "@/components/ui/badge";
 
 const categoryStyles = {
-  work: "bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200",
-  personal: "bg-[#EDF2F9] text-[#35507A] border-[#D3DEEC] hover:bg-[#E4ECF7]",
-  health: "bg-[#EDF2EA] text-[#3D5A80] border-[#D9E3F0] hover:bg-[#E1EAF5]",
-  finance: "bg-[#F5EFE3] text-[#8A6D3B] border-[#E8DCC4] hover:bg-[#EFE5D0]",
-  social: "bg-[#F3E9E4] text-[#8C5A4A] border-[#E6D5CC] hover:bg-[#EDDDD4]",
+  work: "bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200",
+  personal: "bg-purple-100 text-purple-700 border-purple-200 hover:bg-purple-200",
+  health: "bg-green-100 text-green-700 border-green-200 hover:bg-green-200",
+  finance: "bg-amber-100 text-amber-700 border-amber-200 hover:bg-amber-200",
+  social: "bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200",
   default: "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
 };
 
