@@ -105,7 +105,7 @@ export default function Dashboard() {
   if (tasksLoading || eventsLoading) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#5F7161]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[#4A6FA5]" />
       </div>
     );
   }
@@ -132,14 +132,14 @@ export default function Dashboard() {
             <Button onClick={() => setIsEventModalOpen(true)} variant="outline" className="gap-2">
               <Plus className="w-4 h-4" /> Add Event
             </Button>
-            <Button onClick={() => setIsTaskModalOpen(true)} className="bg-[#5F7161] hover:bg-[#4F6355] gap-2">
+            <Button onClick={() => setIsTaskModalOpen(true)} className="bg-[#4A6FA5] hover:bg-[#35507A] gap-2">
               <Plus className="w-4 h-4" /> Add Task
             </Button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#5F7161] rounded-2xl p-6 text-white shadow-lg shadow-stone-200">
+          <div className="bg-[#4A6FA5] rounded-2xl p-6 text-white shadow-lg shadow-stone-200">
             <div className="flex items-center gap-3 mb-2 opacity-80">
               <CheckCircle2 className="w-5 h-5" />
               <span className="font-medium">Completed Today</span>
@@ -156,7 +156,7 @@ export default function Dashboard() {
           </div>
 
           <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
-             <div className="flex items-center gap-3 mb-2 text-[#5F7161]">
+             <div className="flex items-center gap-3 mb-2 text-[#4A6FA5]">
               <CalendarIcon className="w-5 h-5" />
               <span className="font-medium">Upcoming Events</span>
             </div>
@@ -231,7 +231,7 @@ export default function Dashboard() {
             
             <Button 
               variant="ghost" 
-              className="w-full text-[#5F7161] hover:text-[#4F6355] hover:bg-[#EEF1EC]"
+              className="w-full text-[#4A6FA5] hover:text-[#35507A] hover:bg-[#EDF2F9]"
               onClick={() => window.location.href = createPageUrl('Calendar')}
             >
               View Full Calendar

@@ -130,7 +130,7 @@ export default function CreateTaskModal({ open, onOpenChange, onSubmit, initialD
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-            <Button type="submit" className="bg-[#5F7161] hover:bg-[#4F6355] text-white">
+            <Button type="submit" className="bg-[#4A6FA5] hover:bg-[#35507A] text-white">
               {initialData ? 'Update Task' : 'Create Task'}
             </Button>
           </DialogFooter>

@@ -30,12 +30,12 @@ export default function Layout({ children }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-stone-800 font-sans selection:bg-[#E6EBE4] flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F6] text-stone-800 font-sans selection:bg-[#E4ECF7] flex flex-col">
       {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-white hidden md:flex flex-col border-r border-slate-100 shadow-[2px_0_24px_-12px_rgba(0,0,0,0.05)]">
         <div className="p-8 pb-4">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 bg-[#E6EBE4] rounded-lg flex items-center justify-center text-lg shrink-0" aria-hidden="true">
+            <div className="w-9 h-9 bg-[#E4ECF7] rounded-lg flex items-center justify-center text-lg shrink-0" aria-hidden="true">
               📈
             </div>
             <h1 className="text-lg font-bold text-stone-900 leading-tight">
@@ -51,21 +51,21 @@ export default function Layout({ children }) {
               to={createPageUrl(item.path)}
               className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 group relative overflow-hidden ${
                 isActive(item.path)
-                  ? 'text-[#5F7161] bg-[#EEF1EC]'
+                  ? 'text-[#4A6FA5] bg-[#EDF2F9]'
                   : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
               }`}
             >
               {isActive(item.path) && (
                 <motion.div
                   layoutId="activeTab"
-                  className="absolute left-0 w-1 h-6 bg-[#5F7161] rounded-r-full"
+                  className="absolute left-0 w-1 h-6 bg-[#4A6FA5] rounded-r-full"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 />
               )}
               <item.icon className={`w-5 h-5 transition-colors ${
-                isActive(item.path) ? 'text-[#5F7161]' : 'text-slate-400 group-hover:text-slate-600'
+                isActive(item.path) ? 'text-[#4A6FA5]' : 'text-slate-400 group-hover:text-slate-600'
               }`} />
               {item.name}
             </Link>
@@ -83,7 +83,7 @@ export default function Layout({ children }) {
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-100 sticky top-0 z-40">
         <div className="flex items-center gap-2">
-           <div className="w-8 h-8 bg-[#E6EBE4] rounded-lg flex items-center justify-center shrink-0" aria-hidden="true">
+           <div className="w-8 h-8 bg-[#E4ECF7] rounded-lg flex items-center justify-center shrink-0" aria-hidden="true">
               📈
             </div>
             <span className="font-bold text-lg text-stone-900">Momentum Planner</span>
@@ -113,12 +113,12 @@ export default function Layout({ children }) {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-xl ${
                     isActive(item.path)
-                      ? 'text-[#5F7161] bg-[#EEF1EC]'
+                      ? 'text-[#4A6FA5] bg-[#EDF2F9]'
                       : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
                   }`}
                 >
                   <item.icon className={`w-5 h-5 ${
-                    isActive(item.path) ? 'text-[#5F7161]' : 'text-slate-400'
+                    isActive(item.path) ? 'text-[#4A6FA5]' : 'text-slate-400'
                   }`} />
                   {item.name}
                 </Link>

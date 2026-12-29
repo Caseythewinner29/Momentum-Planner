@@ -10,7 +10,7 @@ export default function PageNotFound() {
           <p className="text-stone-500">That page doesn't exist in Momentum Planner.</p>
           <Link
             to="/"
-            className="inline-block px-4 py-2 rounded-lg bg-[#5F7161] hover:bg-[#4F6355] text-white text-sm font-medium transition-colors"
+            className="inline-block px-4 py-2 rounded-lg bg-[#4A6FA5] hover:bg-[#35507A] text-white text-sm font-medium transition-colors"
           >
             Back to Dashboard
           </Link>
